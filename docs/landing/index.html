@@ -10,7 +10,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c0b12'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fff' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600&display=block" rel="stylesheet">
+<link rel="preload" as="image" href="img/moon.webp">
 <style>
   :root{
     --page:#140909; --white:#ffffff; --off:#faf6f3;
@@ -217,7 +218,9 @@
   .moonh .nav .caps{color:var(--on-wine)}
   .moonh .nav>.caps:last-child{border:1px solid #c9a46a;border-radius:999px;padding:8px 18px}
   .hero.moonh .title{width:var(--D);aspect-ratio:1;margin:3svh auto 0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-        background:url(img/moon.webp) center/contain no-repeat;filter:drop-shadow(0 0 34px rgba(255,214,170,.22))}
+        background:url(img/moon.webp) center/contain no-repeat}
+  .hero.moonh .title{position:relative;isolation:isolate}
+  .hero.moonh .title::before{content:"";position:absolute;inset:-9%;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(255,214,170,.20) 52%,rgba(255,214,170,.07) 60%,rgba(255,214,170,0) 70%)}
   .hero.moonh .title .big{font-size:calc(var(--D)*.125);color:var(--wine)}
   .hero.moonh .yr{font-size:calc(var(--D)*.36);color:var(--wine);left:0;margin:calc(var(--D)*-.01) 0 0;text-align:center;line-height:1.1}
   .moonh .goat{display:none}
@@ -232,6 +235,41 @@
     .hero.moonh .intro{font-size:19px;max-width:520px}
     .hero.moonh .bottom{justify-content:center;padding-top:3vh}
   }
+  /* рукописний шрифт виходить за межі рядка (хвіст «7», крапка над «і»): даємо запас, щоб телефон не підрізав */
+  .script{padding:0 .2em 0 .14em}
+  .hero.moonh .yr{padding:.06em .2em .04em .2em}
+  .qs-head .script{left:-.18em;padding-top:.12em;top:-30px}
+  .questions .qs-head .big{padding-top:50px}
+  .final .script,.statement .sign{margin-left:-.14em}
+  .final .script{margin-left:0}
+  /* чергування: бордовий перший екран, далі білий, бордовий, білий… */
+  .about .txt{color:var(--txt-2)}
+  .about .stats{background:var(--wine);color:#fff}
+  .about .stats div{border-left-color:rgba(255,255,255,.25)}
+  .about .stats span{color:var(--on-wine-2)}
+  .about .goat-side svg{color:var(--wine)}
+  .months .lead{color:var(--on-wine-2)}
+  .months .pill{background:#fff;border:0;box-shadow:none}
+  .questions .qs-head .script{color:var(--wine)}
+  .questions .qi{border-top-color:rgba(92,11,18,.15)}
+  .questions .qi b{color:#b5606a;-webkit-text-stroke-color:#b5606a}
+  .questions .qi h3{color:var(--wine)}
+  .questions .qi p{color:var(--txt-2)}
+  .statement .txt{color:var(--on-wine-2)}
+  .statement .quote{border-left-color:rgba(241,201,205,.45)}
+  .statement .qmark{color:#f1c9cd}
+  .statement .quote blockquote p{color:var(--on-wine)}
+  .statement .sign{color:#f1c9cd}
+  .statement .quote .role{color:var(--on-wine-2)}
+  .statement .photo.alina{border-color:rgba(255,255,255,.9)}
+  .tariffs .sub{color:var(--txt-2)}
+  .tariffs .plan:not(.main){background:#f8f1f0;box-shadow:inset 0 0 0 1px rgba(92,11,18,.1)}
+  .tariffs .ask-me p{color:var(--txt-2)}
+  .final .script{color:#f1c9cd}
+  .final .big{color:var(--on-wine)}
+  .final p{color:var(--on-wine-2)}
+  .months .pill .script{color:var(--wine)}
+  @media (min-width:760px){ .qs-head .script{top:-46px} .questions .qs-head .big{padding-top:64px} }
 </style>
 </head>
 <body>
@@ -258,7 +296,7 @@
   </section>
 
   <!-- 2. Що таке прогностика -->
-  <section class="panel wine about" id="about" data-sec="about">
+  <section class="panel white about" id="about" data-sec="about">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="split">
       <div>
@@ -275,7 +313,7 @@
   </section>
 
   <!-- 3. Місяці -->
-  <section class="panel white months" id="months" data-sec="months">
+  <section class="panel wine months" id="months" data-sec="months">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <h2 class="big h2 rv">Не всі місяці однакові</h2>
     <p class="lead rv" style="--d:.1s">Помісячний прогноз покаже, коли настає кожен період саме у Вас.</p>
@@ -287,7 +325,7 @@
   </section>
 
   <!-- 4. Питання року -->
-  <section class="panel wine" id="questions" data-sec="questions">
+  <section class="panel white questions" id="questions" data-sec="questions">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="qs-head rv"><p class="script" aria-hidden="true">Ваші</p><h2 class="big h2">Питання року</h2></div>
     <div class="qlist rvg">
@@ -301,7 +339,7 @@
   </section>
 
   <!-- 5. Заява -->
-  <section class="panel white statement" data-sec="statement">
+  <section class="panel wine statement" data-sec="statement">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="split">
       <div>
@@ -317,7 +355,7 @@
   </section>
 
   <!-- 6. Тарифи -->
-  <section class="panel wine tariffs" id="tariffs" data-sec="tariffs">
+  <section class="panel white tariffs" id="tariffs" data-sec="tariffs">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <h2 class="big h2 rv">Тарифи</h2>
     <p class="sub rv" style="--d:.1s">Від картини року до особистого розбору зі мною.</p>
@@ -354,15 +392,15 @@
     </div>
     <div class="ask-me rv">
       <p>Є питання щодо формату?</p>
-      <a class="btn l" href="https://t.me/Alina_Gricaenko" target="_blank" rel="noopener" data-track="cta_telegram">Написати мені в Telegram</a>
+      <a class="btn w" href="https://t.me/Alina_Gricaenko" target="_blank" rel="noopener" data-track="cta_telegram">Написати мені в Telegram</a>
     </div>
   </section>
 
   <!-- 7. Фінал -->
-  <section class="panel white final" data-sec="final">
+  <section class="panel wine final" data-sec="final">
     <p class="script rv">почніть рік</p>
     <h2 class="big rv" style="--d:.1s">Із розумінням себе</h2>
-    <a class="btn w rv" style="--d:.3s" href="#tariffs" data-track="cta_final">Обрати свій прогноз</a>
+    <a class="btn l rv" style="--d:.3s" href="#tariffs" data-track="cta_final">Обрати свій прогноз</a>
   </section>
 </main>
 
