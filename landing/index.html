@@ -304,6 +304,27 @@
   .statement .qmark,.statement .sign{background:linear-gradient(110deg,#f6e2a8 0%,#d9b26a 40%,#fff1c6 55%,#c8973f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .statement .quote blockquote p{color:#ecd6a6}
   .statement .quote{border-left-color:rgba(217,178,106,.55)}
+  /* блискуче золото: перелив світла пробігає по цифрах і лапках */
+  @keyframes shine{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
+  .questions .qi b,.statement .qmark{background:linear-gradient(105deg,#a8731f 0%,#d9a943 22%,#f6dc8c 38%,#fffbe8 46%,#f6dc8c 54%,#d9a943 70%,#a8731f 100%);background-size:260% 100%;
+        -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 3.8s ease-in-out infinite}
+  .questions .qi b{-webkit-text-stroke:1px #c9973e}
+  .questions .qi:nth-child(2) b{animation-delay:.25s} .questions .qi:nth-child(3) b{animation-delay:.5s} .questions .qi:nth-child(4) b{animation-delay:.75s}
+  .questions .qi:nth-child(5) b{animation-delay:1s} .questions .qi:nth-child(6) b{animation-delay:1.25s}
+  .js .rvg.in .qi b{transform:none;opacity:1}
+  /* фото Аліни: золота рамка, по якій біжить відблиск */
+  @property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .statement .photo.alina{border:3px solid transparent;
+        background:linear-gradient(#111,#111) padding-box,conic-gradient(from var(--ga),#a8731f,#e9c56f,#fff6d6,#e9c56f,#a8731f,#d9a943,#fff1c2,#d9a943,#a8731f) border-box;
+        box-shadow:0 0 0 1px rgba(233,197,111,.25),0 0 26px rgba(233,197,111,.28),0 14px 34px rgba(0,0,0,.3);animation:gspin 6s linear infinite}
+  @keyframes gspin{to{--ga:360deg}}
+  /* «Написати мені в Telegram»: тиха другорядна кнопка, не як «Обрати VIP» */
+  .btn.tg{min-height:42px;padding:0 22px;font-size:12.5px;background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1px rgba(92,11,18,.45);width:auto!important}
+  .btn.tg:hover{background:rgba(92,11,18,.06)}
+  /* зірка над «почніть рік» */
+  .fstar{display:block;width:40px;height:auto;margin:0 auto 10px;animation:twinkle 3.6s ease-in-out infinite}
+  @media (min-width:760px){.fstar{width:48px}}
+  @media (prefers-reduced-motion:reduce){.questions .qi b,.statement .qmark,.statement .photo.alina,.fstar{animation:none}}
 </style>
 </head>
 <body>
@@ -426,12 +447,13 @@
     </div>
     <div class="ask-me rv">
       <p>Є питання щодо формату?</p>
-      <a class="btn w" href="https://t.me/Alina_Gricaenko" target="_blank" rel="noopener" data-track="cta_telegram">Написати мені в Telegram</a>
+      <a class="btn tg" href="https://t.me/Alina_Gricaenko" target="_blank" rel="noopener" data-track="cta_telegram">Написати мені в Telegram</a>
     </div>
   </section>
 
   <!-- 7. Фінал -->
   <section class="panel wine final" data-sec="final">
+    <img class="fstar rv" src="img/star-a.webp" alt="" width="240" height="246">
     <p class="script rv">почніть рік</p>
     <h2 class="big rv" style="--d:.1s">Із розумінням себе</h2>
     <a class="btn l rv" style="--d:.3s" href="#tariffs" data-track="cta_final">Обрати свій прогноз</a>
