@@ -239,10 +239,18 @@
   .hero.moonh .bottom{margin-top:5svh;padding-top:0}
   /* золота зірка поверх правого краю кнопки, тихо мерехтить */
   .moonh .bottom .btn{position:relative;overflow:visible}
-  .bstar{position:absolute;right:-24px;top:50%;width:64px;height:64px;margin-top:-40px;pointer-events:none;
+  .bstar{position:absolute;right:-24px;top:50%;width:62px;height:auto;margin-top:-38px;pointer-events:none;
         animation:twinkle 3.2s ease-in-out 1.2s infinite}
   @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
-  @media (prefers-reduced-motion:reduce){.bstar{animation:none}}
+  @media (prefers-reduced-motion:reduce){.bstar,.gstar{animation:none}}
+  /* золоті зірки по сторінці: на першому екрані, у питаннях року, на головному тарифі й у фіналі */
+  .gstar{position:absolute;height:auto;pointer-events:none;z-index:2;animation:twinkle 3.6s ease-in-out infinite}
+  .g-q{right:4px;top:-26px;width:30px;animation-delay:.6s}
+  .g-s{left:74px;top:-30px;width:30px;animation-delay:2.4s}
+  .g-plan{left:-12px;top:-20px;width:38px;animation-delay:1.4s}
+  .g-f1{left:24px;top:26px;width:34px;animation-delay:.3s}
+  .g-f2{right:22px;top:22px;width:52px;animation-delay:1.9s}
+  @media (min-width:760px){ .g-q{right:8%;top:-40px;width:54px} .g-f1{left:64px;top:44px;width:44px} .g-f2{right:64px;top:40px;width:70px} }
   .moonh .bottom .btn{background:var(--wine);color:#fbeee6;border:1px solid #c9a46a;max-width:420px;box-shadow:0 8px 24px rgba(30,2,4,.45)}
   @media (min-width:760px){
     .moonh{--D:min(56vh,520px);background:url(img/clouds-l.webp) left bottom/auto 46% no-repeat,url(img/clouds-r.webp) right bottom/auto 46% no-repeat,#300203 url(img/hero-velvet.webp) center/cover}
@@ -307,7 +315,7 @@
     </div>
     <div class="bottom">
       <span class="caps up" style="--d:.8s">Метод «Матриця Долі»</span>
-      <a class="btn w up hbtn" style="--d:.9s" href="#tariffs" data-track="cta_hero">Обрати свій прогноз<svg class="bstar" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e9c46a"/><stop offset="1" stop-color="#c8963c"/></linearGradient><linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a84e"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient></defs><path fill="url(#sg1)" d="M50 50L44.34 44.34L50.00 2.00ZM50 50L50.00 44.00L69.09 30.91ZM50 50L55.66 44.34L98.00 50.00ZM50 50L56.00 50.00L69.09 69.09ZM50 50L55.66 55.66L50.00 98.00ZM50 50L50.00 56.00L30.91 69.09ZM50 50L44.34 55.66L2.00 50.00ZM50 50L44.00 50.00L30.91 30.91Z"/><path fill="url(#sg2)" d="M50 50L50.00 2.00L55.66 44.34ZM50 50L69.09 30.91L56.00 50.00ZM50 50L98.00 50.00L55.66 55.66ZM50 50L69.09 69.09L50.00 56.00ZM50 50L50.00 98.00L44.34 55.66ZM50 50L30.91 69.09L44.00 50.00ZM50 50L2.00 50.00L44.34 44.34ZM50 50L30.91 30.91L50.00 44.00Z"/></svg></a>
+      <a class="btn w up hbtn" style="--d:.9s" href="#tariffs" data-track="cta_hero">Обрати свій прогноз<img class="bstar" src="img/star-a.webp" alt="" width="240" height="246"></a>
     </div>
   </section>
 
@@ -342,8 +350,7 @@
 
   <!-- 4. Питання року -->
   <section class="panel white questions" id="questions" data-sec="questions">
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="qs-head rv"><p class="script" aria-hidden="true">Ваші</p><h2 class="big h2">Питання року</h2></div>
+    <div class="qs-head rv"><img class="gstar g-q" src="img/star-b.webp" alt="" width="240" height="469"><p class="script" aria-hidden="true">Ваші</p><h2 class="big h2">Питання року</h2></div>
     <div class="qlist rvg">
       <div class="qi" style="--i:0"><b class="script">01</b><h3>Загальний прогноз</h3><p>Яка головна тема мого року і що варто врахувати?</p></div>
       <div class="qi" style="--i:1"><b class="script">02</b><h3>Архетип року</h3><p>Як діяти і які свої таланти розвивати?</p></div>
@@ -361,7 +368,7 @@
       <div>
         <h2 class="big rv">Щоб наступний рік не став копією попереднього</h2>
         <figure class="quote rv" style="--d:.1s">
-          <span class="qmark" aria-hidden="true">“</span>
+          <span class="qmark" aria-hidden="true">“</span><img class="gstar g-s" src="img/star-c.webp" alt="" width="200" height="241">
           <blockquote><p>Визначте пріоритети вже зараз і отримайте план, до якого повертатиметеся весь рік. Саме для цього я створила прогностику.</p></blockquote>
           <figcaption><span class="sign script">Аліна Грицаєнко</span><span class="role">авторка прогностики</span></figcaption>
         </figure>
@@ -391,6 +398,7 @@
         <button class="btn w" data-plan="Прогноз на 12 місяців" data-track="plan_monthly">Обрати помісячний</button>
       </article>
       <article class="plan main rv" style="--d:.16s">
+        <img class="gstar g-plan" src="img/star-c.webp" alt="" width="200" height="241">
         <span class="tag">−199 грн</span>
         <span class="caps">Повний</span>
         <h3>Рік + 12 місяців</h3>
@@ -414,6 +422,8 @@
 
   <!-- 7. Фінал -->
   <section class="panel wine final" data-sec="final">
+    <img class="gstar g-f1" src="img/star-c.webp" alt="" width="200" height="241">
+    <img class="gstar g-f2" src="img/star-a.webp" alt="" width="240" height="246">
     <p class="script rv">почніть рік</p>
     <h2 class="big rv" style="--d:.1s">Із розумінням себе</h2>
     <a class="btn l rv" style="--d:.3s" href="#tariffs" data-track="cta_final">Обрати свій прогноз</a>
