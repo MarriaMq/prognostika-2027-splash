@@ -216,6 +216,14 @@
   .up-star{display:block;width:26px;height:auto;margin:0 auto 10px;animation:twinkle 3.6s ease-in-out infinite}
   .up-t{font-family:var(--cond);font-weight:600;text-transform:uppercase;font-size:21px;line-height:1.15;color:#fff;margin:0 0 8px}
   .up-s{font-size:14.5px;line-height:1.5;color:var(--on2);margin:0 0 18px}
+  .up-big{margin-top:24px}
+  /* тихий варіант плашки: куплене головне, докупити видно, але без крику */
+  .up.mini{display:flex;align-items:center;gap:14px;margin-top:30px;padding:14px 14px 14px 18px;text-align:left;border-radius:16px}
+  .up.mini .up-star{display:none}
+  .up.mini .up-txt{flex:1;min-width:0}
+  .up.mini .up-t{font-size:16px;margin:0 0 3px;text-wrap:balance}
+  .up.mini .up-s{font-size:13px;line-height:1.45;margin:0}
+  .up.mini .up-go{flex:none;width:auto;min-height:44px;padding:0 16px;font-size:12px;letter-spacing:.06em;background:transparent;color:var(--gold-txt)}
   .up-go{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
   .on .rv{opacity:0;transform:translateY(8px);animation:cardin .5s var(--ease-out) forwards;animation-delay:calc(.15s + var(--r,0) * 60ms)}
   .seg{display:flex;gap:6px;margin:0 0 10px}
@@ -287,9 +295,10 @@
     <p class="err" id="home-err" style="margin:18px 0 0" hidden></p>
     <div class="up" id="up" hidden>
       <img class="up-star" src="anim/star-c.webp" alt="">
-      <p class="up-t" id="up-t"></p>
-      <p class="up-s" id="up-s"></p>
+      <div class="up-txt"><p class="up-t" id="up-t"></p>
+      <p class="up-s" id="up-s"></p></div>
       <a class="btn dark up-go" id="up-go" href="#" target="_blank" rel="noopener"></a>
+      <button class="btn dark up-go" id="up-view" type="button" hidden>Переглянути</button>
     </div>
     <button class="guide-link test-only" id="change-birth" type="button" hidden></button>
   </div></section>
@@ -302,6 +311,7 @@
     <p class="y-label">Сфери життя</p>
     <p class="y-sub">Дізнайтеся, на що варто звернути увагу в різних сферах свого життя 👇</p>
     <div class="rows" id="cards"></div>
+    <a class="btn up-go up-big" id="year-buy" href="#" target="_blank" rel="noopener" data-up="preview" hidden>Написати Аліні</a>
     <details class="use">
       <summary>Як використовувати прогноз протягом року?</summary>
       <div class="use-body">
@@ -324,6 +334,7 @@
     <button class="back" data-go="home" type="button">‹&nbsp; Назад</button>
     <h1 class="t1">Оберіть місяць</h1>
     <div class="grid" id="grid" role="group" aria-label="Місяць 2027 року"></div>
+    <a class="btn up-go up-big" id="months-buy" href="#" target="_blank" rel="noopener" data-up="preview" hidden>Написати Аліні</a>
   </div></section>
 
   <section id="month" class="screen" aria-label="Прогноз на місяць"><div class="in top">
@@ -553,6 +564,10 @@
       $('months-lock').textContent=d.monthly.months.every(function(m){return m.locked})?'Закрито':(d.access.monthly===true?'':'Демо');
       $('go-year').classList.toggle('locked',$('year-lock').textContent==='Закрито');
       $('go-months').classList.toggle('locked',$('months-lock').textContent==='Закрито');
+      // Чого немає в тарифі, не показуємо в списку: лише плашка «додайте» внизу.
+      var u=UP[d.plan];
+      $('go-year').hidden=!!(u&&u.view==='year');
+      $('go-months').hidden=!!(u&&u.view==='months');
       renderUp(d);      $('disc').textContent=d.disclaimer;
       // Лише для локального демо (?plan=): у бойовій версії дату змінити не можна.
       var cb=$('change-birth');cb.hidden=!TEST_MODE||!birth;
@@ -562,9 +577,9 @@
   // ── докупити: що пропонуємо залежно від тарифу піддомену ──
   var ALINA='https://t.me/Alina_Gricaenko',TARIFFS='https://prognostika.alinagricaenko.com.ua/#tariffs';
   var UP={
-    monthly:{t:'Додайте прогноз на рік',s:'Головні події, гроші, стосунки й поради на весь 2027 рік',b:'Написати Аліні',m:'Вітаю, Аліно! У мене прогноз на 12 місяців. Хочу докупити прогноз на рік.'},
-    annual:{t:'Додайте прогноз на 12 місяців',s:'Коли діяти, а коли берегти сили. Окремо на кожен місяць',b:'Написати Аліні',m:'Вітаю, Аліно! У мене прогноз на рік. Хочу докупити прогноз на 12 місяців.'},
-    full:{t:'Особиста консультація з Аліною',s:'Розберете свій прогноз разом з авторкою й отримаєте відповіді на свої питання',b:'Написати Аліні',m:'Вітаю, Аліно! У мене повний прогноз. Хочу докупити консультацію.'},
+    monthly:{view:'year',t:'Додайте прогноз на рік',s:'Шість сфер життя на весь 2027 рік',b:'Написати Аліні',m:'Вітаю, Аліно! У мене прогноз на 12 місяців. Хочу докупити прогноз на рік.'},
+    annual:{view:'months',t:'Додайте прогноз на 12 місяців',s:'Коли діяти, а коли берегти сили',b:'Написати Аліні',m:'Вітаю, Аліно! У мене прогноз на рік. Хочу докупити прогноз на 12 місяців.'},
+    full:{t:'Консультація з Аліною',s:'Розберете прогноз разом з авторкою',b:'Написати',m:'Вітаю, Аліно! У мене повний прогноз. Хочу докупити консультацію.'},
     vip:{t:'Ваша консультація з Аліною',s:'Вона вже у Вашому тарифі. Напишіть Аліні, щоб обрати зручний час',b:'Обрати час',m:'Вітаю, Аліно! У мене тариф VIP. Хочу записатися на консультацію.'},
     demo:{t:'Відкрийте повний прогноз',s:'Рік і 12 місяців, розраховані саме для Вас',b:'Обрати тариф',url:TARIFFS}
   };
@@ -573,7 +588,16 @@
     var u=UP[d.plan];$('up').hidden=!u;if(!u)return;
     $('up-t').textContent=u.t;$('up-s').textContent=u.s;
     var a=$('up-go');a.textContent=u.b;a.href=upUrl(u);a.setAttribute('data-up','home');
+    a.hidden=!!u.view;$('up-view').hidden=!u.view;
+    $('up').classList.toggle('mini',d.plan!=='vip');
   }
+  // «Переглянути»: показуємо, як виглядає розділ, і велику кнопку «Написати Аліні» під ним.
+  $('up-view').addEventListener('click',function(){
+    var u=data&&UP[data.plan];if(!u||!u.view)return;
+    haptic('light');track('upsell_preview',{plan:data.plan});
+    if(u.view==='year'){renderYear(data);show('year')}else{renderMonths();show('months')}
+  });
+  function setBuy(id,on){var a=$(id),u=data&&UP[data.plan];a.hidden=!on||!u;if(!a.hidden)a.href=upUrl(u)}
   // Посилання на Аліну в Telegram відкриваємо всередині Telegram, без браузера.
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[data-up]');if(!a)return;
@@ -617,6 +641,7 @@
       b.addEventListener('click',function(){openCard(c.id)});
       box.appendChild(b);
     });
+    setBuy('year-buy',d.annual.cards.every(function(c){return c.locked})&&d.plan!=='demo');
   }
 
   function itemsHtml(items){
@@ -684,6 +709,7 @@
         });
         grid.appendChild(b);
       });
+      setBuy('months-buy',d.monthly.months.every(function(m){return m.locked})&&d.plan!=='demo');
     });
   }
   function openMonth(i,via){

@@ -63,7 +63,8 @@ export const EVENTS = {
   disclaimer_open: { src: 'app', title: 'Відкрив пояснення (*)', props: {} },
   error_shown: { src: 'app', title: 'Побачив помилку', props: { kind: oneOf('network', 'input', 'other') } },
   retry_click: { src: 'app', title: 'Натиснув «Спробувати ще раз»', props: {} },
-  upsell_click: { src: 'app', title: 'Натиснув «докупити»', props: { plan: oneOf(...PLAN_IDS, 'demo'), target: oneOf('home', 'lock') } },
+  upsell_click: { src: 'app', title: 'Натиснув «докупити»', props: { plan: oneOf(...PLAN_IDS, 'demo'), target: oneOf('home', 'lock', 'preview') } },
+  upsell_preview: { src: 'app', title: 'Переглянув, що можна докупити', props: { plan: oneOf(...PLAN_IDS, 'demo') } },
   session_end: { src: 'app', title: 'Згорнув / закрив застосунок', props: { duration_s: int(0, 86400), screens: int(0, 10000) } },
 };
 
