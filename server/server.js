@@ -61,7 +61,7 @@ if (DEV_PLAN_PARAM && !['127.0.0.1', '::1', 'localhost'].includes(HOST)) {
 // Публічно доступні лише ці файли. Папка private/, сервер і git ніколи не віддаються.
 const PUBLIC_FILE = join(ROOT, 'index.html');
 const PUBLIC_DIR = join(ROOT, 'anim') + sep;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
 // Заголовки безпеки для всіх відповідей. frame-ancestors дозволяє відкривати застосунок у Telegram Web.
 const SECURITY_HEADERS = {

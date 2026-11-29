@@ -1,0 +1,24 @@
+# Мініапка «Прогностика 2027» на Cloudflare Workers: 4 піддомени = 4 тарифи.
+# Тексти Аліни (private/content.json) вшиваються в код воркера під час `npm run deploy`
+# і ніколи не лежать у публічному репозиторії чи як окремий файл сайту.
+name = "prognostika-miniapp"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = false
+
+routes = [
+  { pattern = "misiats.alinagricaenko.com.ua/*", zone_name = "alinagricaenko.com.ua" },
+  { pattern = "rik.alinagricaenko.com.ua/*", zone_name = "alinagricaenko.com.ua" },
+  { pattern = "povnyi.alinagricaenko.com.ua/*", zone_name = "alinagricaenko.com.ua" },
+  { pattern = "vip.alinagricaenko.com.ua/*", zone_name = "alinagricaenko.com.ua" },
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Необовʼязкові секрети (додаються в Cloudflare → Workers → prognostika-miniapp → Settings → Variables):
+#   BOT_TOKEN     — токен бота; якщо заданий, тексти віддаються лише тим, хто відкрив мініапку з бота
+#   SHEETS_URL    — адреса Apps Script для аналітики
+#   SHEETS_SECRET — секрет Apps Script
