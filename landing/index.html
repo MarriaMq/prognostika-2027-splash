@@ -242,11 +242,16 @@
   .bstar{position:absolute;right:-24px;top:50%;width:62px;height:auto;margin-top:-38px;pointer-events:none;
         animation:twinkle 3.2s ease-in-out 1.2s infinite}
   @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
-  @media (prefers-reduced-motion:reduce){.bstar,.gstar{animation:none}}
+  @media (prefers-reduced-motion:reduce){.bstar,.gstar,.pstar{animation:none}}
+  /* зірочки замість крапок у «Не всі місяці однакові» */
+  .pstar{display:inline-block;width:26px;height:auto;margin-right:10px;vertical-align:middle;position:relative;top:-6px;animation:twinkle 3.6s ease-in-out infinite}
+  .pill:nth-child(2) .pstar{animation-delay:1.2s}
+  .pill:nth-child(3) .pstar{animation-delay:2.4s}
+  /* головний тариф: назва золотом */
+  .plan.main h3{background:linear-gradient(100deg,#f6e2a8 0%,#d9b26a 40%,#fff1c6 55%,#c8973f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.1em}
   /* золоті зірки по сторінці: на першому екрані, у питаннях року, на головному тарифі й у фіналі */
   .gstar{position:absolute;height:auto;pointer-events:none;z-index:2;animation:twinkle 3.6s ease-in-out infinite}
   .g-q{right:4px;top:-26px;width:30px;animation-delay:.6s}
-  .g-s{left:74px;top:-30px;width:30px;animation-delay:2.4s}
   .g-plan{left:-12px;top:-20px;width:38px;animation-delay:1.4s}
   .g-f1{left:24px;top:26px;width:34px;animation-delay:.3s}
   .g-f2{right:22px;top:22px;width:52px;animation-delay:1.9s}
@@ -342,9 +347,9 @@
     <h2 class="big h2 rv">Не всі місяці однакові</h2>
     <p class="lead rv" style="--d:.1s">Помісячний прогноз покаже, коли настає кожен період саме у Вас.</p>
     <div class="pills">
-      <div class="pill rv" style="--d:.1s"><p class="script"><i class="dot m-a" aria-hidden="true"></i>діяти</p><h3>Періоди активності</h3><p>Для запусків, ініціативи й нових знайомств.</p></div>
-      <div class="pill rv" style="--d:.2s"><p class="script"><i class="dot m-n" aria-hidden="true"></i>накопичувати</p><h3>Періоди сил</h3><p>Для навчання, відпочинку й фінансового резерву.</p></div>
-      <div class="pill rv" style="--d:.3s"><p class="script"><i class="dot m-r" aria-hidden="true"></i>переглянути</p><h3>Періоди змін</h3><p>Щоб завершити зайве і не поспішати з ризиком.</p></div>
+      <div class="pill rv" style="--d:.1s"><p class="script"><img class="pstar" src="img/star-c.webp" alt="" width="200" height="241">діяти</p><h3>Періоди активності</h3><p>Для запусків, ініціативи й нових знайомств.</p></div>
+      <div class="pill rv" style="--d:.2s"><p class="script"><img class="pstar" src="img/star-c.webp" alt="" width="200" height="241">накопичувати</p><h3>Періоди сил</h3><p>Для навчання, відпочинку й фінансового резерву.</p></div>
+      <div class="pill rv" style="--d:.3s"><p class="script"><img class="pstar" src="img/star-c.webp" alt="" width="200" height="241">переглянути</p><h3>Періоди змін</h3><p>Щоб завершити зайве і не поспішати з ризиком.</p></div>
     </div>
   </section>
 
@@ -368,7 +373,7 @@
       <div>
         <h2 class="big rv">Щоб наступний рік не став копією попереднього</h2>
         <figure class="quote rv" style="--d:.1s">
-          <span class="qmark" aria-hidden="true">“</span><img class="gstar g-s" src="img/star-c.webp" alt="" width="200" height="241">
+          <span class="qmark" aria-hidden="true">“</span>
           <blockquote><p>Визначте пріоритети вже зараз і отримайте план, до якого повертатиметеся весь рік. Саме для цього я створила прогностику.</p></blockquote>
           <figcaption><span class="sign script">Аліна Грицаєнко</span><span class="role">авторка прогностики</span></figcaption>
         </figure>
