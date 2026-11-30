@@ -180,18 +180,17 @@ export function yearPeriod(birth, year) {
 
 /**
  * Період дії помісячного прогнозу.
- * mode 'birthday_after_15' — правило замовниці: народжені після 15-го → з дня народження до того ж дня наступного місяця.
+ * mode 'birthday_after_15' — правило замовниці: народжені 1–15 числа → з 1-го по 1-ше число наступного місяця;
+ *   народжені 16–31 числа → з 15-го по 15-те число наступного місяця (незалежно від дня народження).
  * mode 'calendar' — робочий варіант із PDF №15 / ТЗ: від 1-го до останнього числа.
  */
+export const monthStartDay = (birth) => (birth.d > 15 ? 15 : 1);
 export function monthPeriod(birth, year, month, mode = 'birthday_after_15') {
   const days = (yy, mm) => new Date(Date.UTC(yy, mm, 0)).getUTCDate();
-  if (mode === 'calendar' || birth.d <= 15) {
+  if (mode === 'calendar') {
     return { from: { y: year, m: month, d: 1 }, to: { y: year, m: month, d: days(year, month) }, shifted: false };
   }
+  const d = monthStartDay(birth);
   const ny = month === 12 ? year + 1 : year, nm = month === 12 ? 1 : month + 1;
-  return {
-    from: { y: year, m: month, d: Math.min(birth.d, days(year, month)) },
-    to: { y: ny, m: nm, d: Math.min(birth.d, days(ny, nm)) },
-    shifted: true,
-  };
+  return { from: { y: year, m: month, d }, to: { y: ny, m: nm, d }, shifted: d === 15 };
 }

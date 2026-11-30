@@ -203,10 +203,12 @@ export function buildForecast(content, { birth, year, plan = 'demo', status, has
     // Правила дії — показувати людині завжди (головна, рік, місяць, підказка).
     yearPeriod: { ...yp, text: `з ${fmtDate(yp.from)} ${yp.from.y} по ${fmtDate(yp.to)} ${yp.to.y}` },
     monthRule: {
-      shifted, day: shifted ? birth.d : 1,
-      text: shifted
-        ? `Кожен місяць діє з ${birth.d}-го числа по ${birth.d}-те число наступного місяця`
-        : 'Кожен місяць діє з 1-го до останнього числа',
+      shifted, day: shifted ? 15 : 1,
+      text: periodMode === 'calendar'
+        ? 'Кожен місяць діє з 1-го до останнього числа'
+        : shifted
+          ? 'Кожен місяць діє з 15-го числа по 15-те число наступного місяця'
+          : 'Кожен місяць діє з 1-го числа по 1-ше число наступного місяця',
       example: monthly.months[0].period.text,
     },
     errors: [...annual.errors, ...monthly.errors],

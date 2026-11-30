@@ -97,11 +97,12 @@ test('Відповідь містить період року та правил�
   const o = buildForecast(content, { birth: { d: 25, m: 10, y: 1990 }, year: 2027, plan: 'full' });
   assert.equal(o.yearPeriod.text, 'з 25 жовтня 2027 по 25 жовтня 2028');
   assert.equal(o.monthRule.shifted, true);
-  assert.equal(o.monthRule.example, 'з 25 січня по 25 лютого');
+  assert.equal(o.monthRule.example, 'з 15 січня по 15 лютого');
+  assert.equal(o.monthRule.text, 'Кожен місяць діє з 15-го числа по 15-те число наступного місяця');
   const early = buildForecast(content, { birth: { d: 10, m: 3, y: 1990 }, year: 2027, plan: 'full' });
   assert.equal(early.yearPeriod.text, 'з 10 березня 2027 по 10 березня 2028');
   assert.equal(early.monthRule.shifted, false);
-  assert.equal(early.monthRule.example, 'з 1 січня по 31 січня');
+  assert.equal(early.monthRule.example, 'з 1 січня по 1 лютого');
 });
 
 test('Доступ: без оплати платні тексти не передаються', { skip: !has }, () => {

@@ -511,7 +511,7 @@
     if(n!==cd._n){fill(cd,dayLabels(n),Math.min(v.d,n)-1);v=sel()}
     var ok=validDate(v.d,v.m,v.y);
     dateOk=ok;updateGo();
-    bhint.textContent=ok?'Ваш прогноз діятиме з '+(v.d>15?v.d:1)+'-го числа кожного місяця':'Оберіть дату в минулому';
+    bhint.textContent=ok?'Ваш прогноз діятиме з '+(v.d>15?15:1)+'-го числа кожного місяця':'Оберіть дату в минулому';
   }
   function initWheels(){
     updateGo();

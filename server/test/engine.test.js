@@ -160,15 +160,19 @@ test('Контрольні приклади баз 02–14', () => {
   }
 });
 
-test('Період місяця: правило «після 15-го» та календарний варіант', () => {
+test('Період місяця: 1–15 → з 1-го по 1-ше, 16–31 → з 15-го по 15-те; календарний варіант', () => {
   const p = monthPeriod({ d: 25, m: 8, y: 1995 }, 2027, 8);
-  assert.deepEqual([p.from, p.to, p.shifted], [{ y: 2027, m: 8, d: 25 }, { y: 2027, m: 9, d: 25 }, true]);
+  assert.deepEqual([p.from, p.to, p.shifted], [{ y: 2027, m: 8, d: 15 }, { y: 2027, m: 9, d: 15 }, true]);
   const dec = monthPeriod({ d: 25, m: 8, y: 1995 }, 2027, 12);
-  assert.deepEqual(dec.to, { y: 2028, m: 1, d: 25 });
+  assert.deepEqual([dec.from, dec.to], [{ y: 2027, m: 12, d: 15 }, { y: 2028, m: 1, d: 15 }]);
   const jan31 = monthPeriod({ d: 31, m: 1, y: 1995 }, 2027, 1);
-  assert.deepEqual([jan31.from.d, jan31.to], [31, { y: 2027, m: 2, d: 28 }]);
+  assert.deepEqual([jan31.from, jan31.to], [{ y: 2027, m: 1, d: 15 }, { y: 2027, m: 2, d: 15 }]);
+  const d16 = monthPeriod({ d: 16, m: 3, y: 1995 }, 2027, 4);
+  assert.deepEqual([d16.from.d, d16.to.d, d16.shifted], [15, 15, true]);
   const d15 = monthPeriod({ d: 15, m: 3, y: 1995 }, 2027, 4);
-  assert.deepEqual([d15.from.d, d15.to.d, d15.shifted], [1, 30, false]);
+  assert.deepEqual([d15.from, d15.to, d15.shifted], [{ y: 2027, m: 4, d: 1 }, { y: 2027, m: 5, d: 1 }, false]);
+  const d1dec = monthPeriod({ d: 1, m: 3, y: 1995 }, 2027, 12);
+  assert.deepEqual([d1dec.from, d1dec.to], [{ y: 2027, m: 12, d: 1 }, { y: 2028, m: 1, d: 1 }]);
   const cal = monthPeriod({ d: 25, m: 8, y: 1995 }, 2027, 8, 'calendar');
   assert.deepEqual([cal.from.d, cal.to.d], [1, 31]);
 });
