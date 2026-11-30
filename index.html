@@ -31,9 +31,6 @@
   /* хмари знизу: влітають і повільно пливуть */
   /* хмари видно одразу, вони лише повільно пливуть */
   .fly{position:absolute;will-change:transform}
-  .fly.back{opacity:.6;filter:brightness(.85)}
-  #mist{position:absolute;left:-40px;right:-40px;bottom:0;height:300px;pointer-events:none;
-       background:radial-gradient(70% 90% at 50% 100%,rgba(245,214,186,.55) 0%,rgba(200,140,120,.22) 45%,transparent 75%)}
   .fly .float{will-change:transform}
   .play .fly .float{animation:float var(--ft,7s) ease-in-out infinite alternate;animation-delay:var(--fd,0s)}
   @keyframes float{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--ax),var(--ay),0)}}
@@ -46,20 +43,11 @@
   .word{display:block;white-space:nowrap}
   #w0{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-txt);margin-bottom:22px}
   .moonw{position:relative;width:520px;height:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}
-  .moonw::before{content:"";position:absolute;inset:-9%;border-radius:50%;z-index:-1;
-       background:radial-gradient(circle,rgba(255,214,170,.22) 52%,rgba(255,214,170,.07) 60%,rgba(255,214,170,0) 70%)}
   #zoom .moonw img{inset:0;width:100%;height:100%;z-index:-1}
   .moonw{opacity:0}
   .play .moonw{animation:moonin 1.5s var(--ease-out) forwards}
-  .play .moonw::before{animation:halo 1.8s var(--ease-out) .2s both,breathe 4.5s ease-in-out 2s infinite}
-  .moonw::after{content:"";position:absolute;inset:-4%;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;
-       box-shadow:0 0 0 2px rgba(233,197,111,.55),0 0 40px 6px rgba(233,197,111,.35)}
-  .play .moonw::after{animation:ring 1.6s ease-out .5s}
-  @keyframes moonin{0%{opacity:0;transform:translateY(90px) scale(.82);filter:blur(10px) brightness(1.6)}
-       60%{opacity:1;filter:blur(0) brightness(1.15)}100%{opacity:1;transform:none;filter:none}}
-  @keyframes halo{from{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.12)}to{opacity:1;transform:none}}
-  @keyframes breathe{0%,100%{transform:none;opacity:1}50%{transform:scale(1.06);opacity:.8}}
-  @keyframes ring{0%{opacity:0;transform:scale(.92)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+  @keyframes moonin{0%{opacity:0;transform:translateY(90px) scale(.82);filter:blur(10px)}
+       60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
   #w1{font-family:var(--cond);font-weight:700;font-size:66px;letter-spacing:.01em;line-height:1}
   #w2{font-family:var(--script);font-size:184px;line-height:1.08;margin-top:-6px}
   #w3{font-family:var(--sans);font-size:23px;line-height:1.5;margin-top:30px;color:var(--on);padding:0 60px;white-space:normal}
@@ -89,7 +77,6 @@
 
   @media (prefers-reduced-motion:reduce){
     .play .ch,.play .fade,.play .moonw{animation-duration:.01s;animation-delay:0s}
-    .play .moonw::before,.play .moonw::after{animation:none}
     .play .fly .float,.play .sp,.play #zoom,.play #zoom img.gst{animation:none}
     #zoom img.gst{opacity:1}
   }
@@ -121,7 +108,6 @@
   .link{appearance:none;-webkit-appearance:none;background:none;border:0;font:inherit;width:100%;height:48px;margin-top:6px;color:var(--txt2);font-size:15px;cursor:pointer}
   .back{appearance:none;-webkit-appearance:none;background:none;border:0;font:inherit;display:flex;align-items:center;height:44px;padding:0 8px 0 0;
         color:var(--gold-txt);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-bottom:6px}
-  .in-tg .back{display:none}
   .btn:focus-visible,.link:focus-visible,.back:focus-visible,.mon:focus-visible,.row:focus-visible,.seg button:focus-visible{outline:2px solid var(--gold-txt);outline-offset:2px}
 
   /* рулетка дати */
@@ -260,11 +246,8 @@
 <body>
 <div id="wrap"><div id="stage">
   <div id="zoom">
-    <div id="mist"></div>
-    <div class="fly back" style="left:-50px;top:690px">
-      <div class="float" style="--ax:16px;--ay:-8px;--ft:9s"><img src="anim/clouds.webp" alt="" style="width:740px;height:600px;transform:scaleX(-1)"></div></div>
-    <div class="fly" style="left:0;top:740px">
-      <div class="float" style="--ax:-12px;--ay:-6px;--ft:7s"><img src="anim/clouds.webp" alt="" style="width:640px;height:560px"></div></div>
+    <div class="fly" style="left:0;top:959px">
+      <div class="float" style="--ax:-8px;--ay:-5px;--ft:7s"><img src="anim/clouds.webp" alt="" style="width:640px"></div></div>
     <div id="vig"></div>
     <img class="gst" src="anim/star-a.webp" alt="" style="left:62px;top:250px;width:58px;--td:1.4s">
     <img class="gst" src="anim/star-c.webp" alt="" style="left:530px;top:740px;width:46px;--td:2.6s">
@@ -344,7 +327,7 @@
     <div id="card-body"></div>
   </div></section>
 
-  <section id="months" class="screen" aria-label="Вибір місяця"><div class="in">
+  <section id="months" class="screen" aria-label="Вибір місяця"><div class="in top">
     <button class="back" data-go="home" type="button">‹&nbsp; Назад</button>
     <h1 class="t1">Оберіть місяць</h1>
     <div class="grid" id="grid" role="group" aria-label="Місяць 2027 року"></div>
