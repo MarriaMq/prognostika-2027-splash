@@ -443,7 +443,7 @@
         <h3>Прогноз на рік</h3>
         <div class="price">799<small>грн</small></div>
         <p>Усі шість напрямків життя на 2027 рік.</p>
-        <button class="btn w" data-plan="Прогноз на рік" data-track="plan_annual">Обрати річний</button>
+        <a class="btn w" href="https://secure.wayforpay.com/payment/prognostika_year" data-plan="Прогноз на рік" data-track="plan_annual">Обрати річний</a>
       </article>
       <article class="plan rv" style="--d:.08s">
         <span class="caps">Помісячний</span>
@@ -495,7 +495,7 @@
 </footer>
 
 <script>
-  // Кнопки оплати поки без дії: платіжну систему ще не підключено.
+  // «Обрати річний» веде на оплату WayForPay; решта кнопок оплати поки без дії.
   // Коза малюється, лише коли її добре видно (більше половини на екрані), а не щойно з'явився краєчок.
   var goat=document.querySelector('.goat-draw');
   if(goat&&'IntersectionObserver' in window){
