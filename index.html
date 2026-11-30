@@ -29,11 +29,13 @@
   #zoom img{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
 
   /* хмари знизу: влітають і повільно пливуть */
-  .fly{position:absolute;opacity:0;will-change:transform,opacity}
+  /* хмари видно одразу, вони лише повільно пливуть */
+  .fly{position:absolute;will-change:transform}
+  .fly.back{opacity:.6;filter:brightness(.85)}
+  #mist{position:absolute;left:-40px;right:-40px;bottom:0;height:300px;pointer-events:none;
+       background:radial-gradient(70% 90% at 50% 100%,rgba(245,214,186,.55) 0%,rgba(200,140,120,.22) 45%,transparent 75%)}
   .fly .float{will-change:transform}
-  .play .fly{animation:fly 2.3s var(--ease-out) forwards;animation-delay:var(--d,0s)}
   .play .fly .float{animation:float var(--ft,7s) ease-in-out infinite alternate;animation-delay:var(--fd,0s)}
-  @keyframes fly{0%{opacity:0;transform:translate3d(var(--fx),var(--fy),0) scale(.96)}35%{opacity:1}100%{opacity:1;transform:none}}
   @keyframes float{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--ax),var(--ay),0)}}
   .play #zoom{animation:zoom 2.6s var(--ease-out) both}
   @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
@@ -48,8 +50,16 @@
        background:radial-gradient(circle,rgba(255,214,170,.22) 52%,rgba(255,214,170,.07) 60%,rgba(255,214,170,0) 70%)}
   #zoom .moonw img{inset:0;width:100%;height:100%;z-index:-1}
   .moonw{opacity:0}
-  .play .moonw{animation:moonin 1.6s var(--ease-out) .1s forwards}
-  @keyframes moonin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .play .moonw{animation:moonin 1.5s var(--ease-out) forwards}
+  .play .moonw::before{animation:halo 1.8s var(--ease-out) .2s both,breathe 4.5s ease-in-out 2s infinite}
+  .moonw::after{content:"";position:absolute;inset:-4%;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;
+       box-shadow:0 0 0 2px rgba(233,197,111,.55),0 0 40px 6px rgba(233,197,111,.35)}
+  .play .moonw::after{animation:ring 1.6s ease-out .5s}
+  @keyframes moonin{0%{opacity:0;transform:translateY(90px) scale(.82);filter:blur(10px) brightness(1.6)}
+       60%{opacity:1;filter:blur(0) brightness(1.15)}100%{opacity:1;transform:none;filter:none}}
+  @keyframes halo{from{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.12)}to{opacity:1;transform:none}}
+  @keyframes breathe{0%,100%{transform:none;opacity:1}50%{transform:scale(1.06);opacity:.8}}
+  @keyframes ring{0%{opacity:0;transform:scale(.92)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
   #w1{font-family:var(--cond);font-weight:700;font-size:66px;letter-spacing:.01em;line-height:1}
   #w2{font-family:var(--script);font-size:184px;line-height:1.08;margin-top:-6px}
   #w3{font-family:var(--sans);font-size:23px;line-height:1.5;margin-top:30px;color:var(--on);padding:0 60px;white-space:normal}
@@ -78,7 +88,8 @@
   @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.86) rotate(-6deg)}50%{opacity:1;transform:scale(1) rotate(0)}}
 
   @media (prefers-reduced-motion:reduce){
-    .play .fly,.play .ch,.play .fade,.play .moonw{animation-duration:.01s;animation-delay:0s}
+    .play .ch,.play .fade,.play .moonw{animation-duration:.01s;animation-delay:0s}
+    .play .moonw::before,.play .moonw::after{animation:none}
     .play .fly .float,.play .sp,.play #zoom,.play #zoom img.gst{animation:none}
     #zoom img.gst{opacity:1}
   }
@@ -249,8 +260,11 @@
 <body>
 <div id="wrap"><div id="stage">
   <div id="zoom">
-    <div class="fly" style="left:-10px;top:948px;--fx:0;--fy:140px;--d:.2s">
-      <div class="float" style="--ax:-10px;--ay:-6px;--ft:7s"><img src="anim/clouds.webp" alt="" style="width:660px"></div></div>
+    <div id="mist"></div>
+    <div class="fly back" style="left:-50px;top:690px">
+      <div class="float" style="--ax:16px;--ay:-8px;--ft:9s"><img src="anim/clouds.webp" alt="" style="width:740px;height:600px;transform:scaleX(-1)"></div></div>
+    <div class="fly" style="left:0;top:740px">
+      <div class="float" style="--ax:-12px;--ay:-6px;--ft:7s"><img src="anim/clouds.webp" alt="" style="width:640px;height:560px"></div></div>
     <div id="vig"></div>
     <img class="gst" src="anim/star-a.webp" alt="" style="left:62px;top:250px;width:58px;--td:1.4s">
     <img class="gst" src="anim/star-c.webp" alt="" style="left:530px;top:740px;width:46px;--td:2.6s">
@@ -729,9 +743,10 @@
   }
 
   function afterSplash(){
-    // Привітання показуємо після заставки щоразу; дані прогнозу тим часом завантажуються.
-    birth=loadBirth();if(birth)load();
-    $('hello-go').textContent=birth?'Перейти до прогнозу':'Розрахувати мій прогноз';
+    // Хто вже ввів дату, одразу потрапляє на головну з тарифом; привітання бачать лише нові.
+    birth=loadBirth();
+    if(birth){if(!data&&!loading)load().catch(function(){});goHome();return}
+    $('hello-go').textContent='Розрахувати мій прогноз';
     show('hello');
   }
   $('hello-go').addEventListener('click',function(){
@@ -756,10 +771,13 @@
     return Promise.race([f,new Promise(function(r){setTimeout(r,2500)})]);
   }
   if(h==='#birth')clearBirth();
+  // Повторний вхід: прогноз вантажиться вже під час заставки, а сама заставка коротша.
+  var back=h!=='#birth'&&loadBirth();
+  if(back){birth=back;load().catch(function(){})}
   Promise.all([fontReady(),imgsReady()]).then(function(){
     play();started=true;
     if(h==='#birth'){initWheels();show('birth')}
-    else if(h!=='#splash'){timer=setTimeout(afterSplash,3500)}
+    else if(h!=='#splash'){timer=setTimeout(afterSplash,back?2300:3500)}
   });
 })();
 </script>
