@@ -340,7 +340,6 @@
   <section id="month" class="screen" aria-label="Прогноз на місяць"><div class="in top">
     <button class="back" data-go="months" type="button">‹&nbsp; Місяці</button>
     <h2 class="t1" id="m-title"></h2>
-    <p class="note" id="m-note"></p>
     <div id="m-body"></div>
     <button class="btn next" id="m-next" type="button"></button>
   </div></section>
@@ -579,7 +578,7 @@
   var UP={
     monthly:{view:'year',t:'Додайте прогноз на рік',s:'Шість сфер життя на весь 2027 рік',b:'Написати Аліні',m:'Вітаю, Аліно! У мене прогноз на 12 місяців. Хочу докупити прогноз на рік.'},
     annual:{view:'months',t:'Додайте прогноз на 12 місяців',s:'Коли діяти, а коли берегти сили',b:'Написати Аліні',m:'Вітаю, Аліно! У мене прогноз на рік. Хочу докупити прогноз на 12 місяців.'},
-    full:{t:'Консультація з Аліною',s:'Розберете прогноз разом з авторкою',b:'Написати',m:'Вітаю, Аліно! У мене повний прогноз. Хочу докупити консультацію.'},
+    full:{t:'Консультація з Аліною',s:'Особистий зідзвон на 30–45 хвилин',b:'Написати',m:'Вітаю, Аліно! У мене повний прогноз. Хочу докупити консультацію.'},
     vip:{t:'Ваша консультація з Аліною',s:'Вона вже у Вашому тарифі. Напишіть Аліні, щоб обрати зручний час',b:'Обрати час',m:'Вітаю, Аліно! У мене тариф VIP. Хочу записатися на консультацію.'},
     demo:{t:'Відкрийте повний прогноз',s:'Рік і 12 місяців, розраховані саме для Вас',b:'Обрати тариф',url:TARIFFS}
   };
@@ -716,7 +715,6 @@
     var m=data.monthly.months[i];
     track('month_open',{month:i+1,year:YEAR,locked:!!m.locked,via:via});
     $('m-title').textContent=m.name+' '+YEAR;
-    $('m-note').textContent='Цей прогноз діє '+m.period.text;
     if(m.locked){$('m-body').innerHTML=lockHtml()}
     else{
       var items=m.items.slice();
