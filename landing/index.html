@@ -450,7 +450,7 @@
         <h3>Прогноз на 12 місяців</h3>
         <div class="price">399<small>грн</small></div>
         <p>Окремий прогноз на кожен місяць: коли діяти, а коли відновлюватися.</p>
-        <button class="btn w" data-plan="Прогноз на 12 місяців" data-track="plan_monthly">Обрати помісячний</button>
+        <a class="btn w" href="https://secure.wayforpay.com/payment/sd7ae5f2c20c4" data-plan="Прогноз на 12 місяців" data-track="plan_monthly">Обрати помісячний</a>
       </article>
       <article class="plan main rv" style="--d:.16s">
         <img class="gstar g-plan" src="img/star-c.webp" alt="" width="200" height="241">
@@ -495,7 +495,7 @@
 </footer>
 
 <script>
-  // «Обрати річний» веде на оплату WayForPay; решта кнопок оплати поки без дії.
+  // «Обрати річний» і «Обрати помісячний» ведуть на оплату WayForPay; решта поки без дії.
   // Коза малюється, лише коли її добре видно (більше половини на екрані), а не щойно з'явився краєчок.
   var goat=document.querySelector('.goat-draw');
   if(goat&&'IntersectionObserver' in window){
