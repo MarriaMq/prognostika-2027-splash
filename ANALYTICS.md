@@ -156,7 +156,9 @@ cd worker && npx --yes wrangler@4 login && npm run deploy
 
 Захист: будь-хто, хто дізнався адресу, наприклад `vip.`, відкриє цей тариф. Щоб тексти бачили лише ті, хто відкрив мініапку з бота, додайте в Cloudflare секрет `BOT_TOKEN` (Workers → prognostika-miniapp → Settings → Variables and Secrets). Тоді без підпису Telegram сервер відповідає «Відкрийте прогноз через бота в Telegram».
 
-Аналітика з воркера: секрети `SHEETS_URL` і `SHEETS_SECRET` (ті самі, що в розділі 1). Без них події не записуються.
+Аналітика з воркера: кожна подія мініапки записується в базу Cloudflare D1 `prognostika-events` (таблиця `events`, схема `worker/schema.sql`). Звіт: `cd worker && npm run stats` (за весь час) або `npm run stats -- 7` (за 7 днів): люди, заходи, тарифи, воронка, місяці, сфери, кожна людина окремо. Поки немає `BOT_TOKEN`, Telegram ID береться з initData без перевірки (`tg_verified = 0`), лише для статистики.
+
+Якщо додати секрети `SHEETS_URL` і `SHEETS_SECRET` (ті самі, що в розділі 1), події додатково підуть в аркуш «Події».
 
 ## 9. Персональні дані
 

@@ -13,6 +13,12 @@ routes = [
   { pattern = "vip.alinagricaenko.com.ua/*", zone_name = "alinagricaenko.com.ua" },
 ]
 
+# Аналітика: кожна подія мініапки записується сюди (схема в schema.sql, звіт: npm run stats).
+[[d1_databases]]
+binding = "DB"
+database_name = "prognostika-events"
+database_id = "2e931bb1-348a-4256-a93d-2347446e1045"
+
 [assets]
 directory = "./public"
 binding = "ASSETS"

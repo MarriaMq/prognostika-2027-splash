@@ -87,3 +87,36 @@ test('події йдуть у таблицю з тарифом піддомен
     assert.equal(sent.events.rows[0][8], 'Річний');
   } finally { globalThis.fetch = real; }
 });
+
+test('події зберігаються в базу D1 з тарифом, пристроєм і Telegram ID', async () => {
+  const saved = [];
+  const DB = {
+    prepare: (sql) => ({ bind: (...a) => ({ sql, a }) }),
+    batch: async (list) => { saved.push(...list); return []; },
+  };
+  const waits = [];
+  const user = encodeURIComponent(JSON.stringify({ id: 4242, first_name: 'Тест' }));
+  const r = await app.fetch(new Request('https://misiats.alinagricaenko.com.ua/api/event', {
+    method: 'POST',
+    body: JSON.stringify({ vid: 'dev1', sid: 'ses1', initData: `user=${user}&auth_date=1&hash=x`,
+      events: [{ n: 'month_open', p: { month: 3, year: 2027, locked: false, via: 'grid' }, t: Date.now() }, { n: 'payment_success', p: {} }] }),
+  }), { ...env, DB }, { waitUntil: (p) => waits.push(p) });
+  await Promise.all(waits);
+  assert.equal((await r.json()).accepted, 1);
+  assert.equal(saved.length, 1);
+  const [, , name, plan, tgId, verified, vid, sid, props] = saved[0].a;
+  assert.deepEqual([name, plan, tgId, verified, vid, sid], ['month_open', 'monthly', 4242, 0, 'dev1', 'ses1']);
+  assert.equal(JSON.parse(props).month, 3);
+});
+
+test('з BOT_TOKEN непідписаний Telegram ID не записується', async () => {
+  const saved = [];
+  const DB = { prepare: () => ({ bind: (...a) => ({ a }) }), batch: async (l) => { saved.push(...l); } };
+  const waits = [];
+  const user = encodeURIComponent(JSON.stringify({ id: 4242 }));
+  await app.fetch(new Request('https://vip.alinagricaenko.com.ua/api/event', {
+    method: 'POST', body: JSON.stringify({ vid: 'dev1', initData: `user=${user}&auth_date=1&hash=x`, events: [{ n: 'home_view' }] }),
+  }), { ...env, DB, BOT_TOKEN: '123:abc' }, { waitUntil: (p) => waits.push(p) });
+  await Promise.all(waits);
+  assert.equal(saved[0].a[4], null);
+});

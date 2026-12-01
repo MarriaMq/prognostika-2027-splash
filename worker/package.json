@@ -6,6 +6,7 @@
     "build": "node build.mjs",
     "dev": "node build.mjs && npx --yes wrangler@4 dev",
     "deploy": "node build.mjs && npx --yes wrangler@4 deploy",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "stats": "node stats.mjs"
   }
 }

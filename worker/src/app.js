@@ -65,6 +65,15 @@ export async function verifyInitData(initData, botToken, now = Date.now()) {
   return { id: user.id, start_param: sp && ID.test(sp) ? sp : '' };
 }
 
+/** Telegram ID з initData без перевірки підпису. Тільки для статистики, коли BOT_TOKEN ще не задано. */
+export function unverifiedTgId(initData) {
+  if (typeof initData !== 'string' || !initData || initData.length > 4096) return null;
+  try {
+    const user = JSON.parse(new URLSearchParams(initData).get('user') || 'null');
+    return user && Number.isSafeInteger(user.id) && user.id > 0 ? user.id : null;
+  } catch { return null; }
+}
+
 async function readJson(request, limit) {
   const len = Number(request.headers.get('content-length'));
   if (len > limit) return null;
@@ -94,13 +103,17 @@ export function createApp(content) {
     return json(200, { ...out, prices: PRICES });
   }
 
-  // Події застосунку одразу дописуються в аркуш «Події» Google Таблиці (якщо задані SHEETS_URL і SHEETS_SECRET).
+  // Події застосунку записуються в базу D1 (env.DB) і, якщо задані SHEETS_URL і SHEETS_SECRET, в аркуш «Події».
   async function events(request, env, plan, ctx) {
     const body = await readJson(request, 16384);
     if (!body || !Array.isArray(body.events) || body.events.length > 25) return json(400, { error: 'Некоректний запит' });
-    if (!env.SHEETS_URL || !env.SHEETS_SECRET) return json(200, { ok: true, accepted: 0 });
+    const sheets = !!(env.SHEETS_URL && env.SHEETS_SECRET);
+    if (!env.DB && !sheets) return json(200, { ok: true, accepted: 0 });
     const tg = body.initData && env.BOT_TOKEN ? await verifyInitData(body.initData, env.BOT_TOKEN) : null;
+    // Без BOT_TOKEN Telegram ID беремо з initData без перевірки: лише для статистики, не для доступу.
+    const tgId = tg?.id || (env.BOT_TOKEN ? null : unverifiedTgId(body.initData));
     const vid = typeof body.vid === 'string' && ID.test(body.vid) ? body.vid : null;
+    const sid = typeof body.sid === 'string' && ID.test(body.sid) ? body.sid : null;
     const now = Date.now();
     const rows = [];
     for (const e of body.events) {
@@ -108,15 +121,24 @@ export function createApp(content) {
       if (!spec || spec.src !== 'app') continue;
       const props = cleanProps(spec.props, e.p);
       if (e.n === 'app_open' && tg?.start_param) props.start_param = tg.start_param;
-      if (!props.plan && plan !== 'demo') props.plan = plan;
       const ts = Number.isFinite(e.t) && Math.abs(e.t - now) < 86400000 ? e.t : now;
-      rows.push(eventRow({ id: crypto.randomUUID(), ts, name: e.n, src: 'app', tg_id: tg?.id || null, visitor_id: vid, order_id: null, props: JSON.stringify(props) }));
+      rows.push({ id: crypto.randomUUID(), ts, name: e.n, props });
     }
-    if (rows.length) {
+    if (rows.length && env.DB) {
+      const st = env.DB.prepare('INSERT OR IGNORE INTO events (id, ts, name, plan, tg_id, tg_verified, vid, sid, props) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      ctx.waitUntil(env.DB.batch(rows.map((r) => st.bind(r.id, r.ts, r.name, plan, tgId, tg ? 1 : 0, vid, sid, JSON.stringify(r.props))))
+        .catch((err) => console.error('D1:', err?.message || 'error')));
+    }
+    if (rows.length && sheets) {
+      const sheetRows = rows.map((r) => {
+        const props = { ...r.props };
+        if (!props.plan && plan !== 'demo') props.plan = plan;
+        return eventRow({ id: r.id, ts: r.ts, name: r.name, src: 'app', tg_id: tg?.id || null, visitor_id: vid, order_id: null, props: JSON.stringify(props) });
+      });
       ctx.waitUntil(fetch(env.SHEETS_URL, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ secret: env.SHEETS_SECRET, events: { ...SHEET_EVENTS, rows } }),
+        body: JSON.stringify({ secret: env.SHEETS_SECRET, events: { ...SHEET_EVENTS, rows: sheetRows } }),
         redirect: 'follow',
       }).catch(() => {}));
     }
